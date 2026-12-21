@@ -59,6 +59,22 @@ div[data-testid="instructor-toolbar"] {
 }
 
 /**
+* Studio header override
+* component: frontend-component-header/src/studio-header
+*
+* Studio's header is 3.75rem high and pads its logo by 1rem, so the 3.5rem logo above sticks out.
+* Shrink the padding instead of growing the header: Studio pages assume the header is 60px high.
+* Same selector as the logo above, so it only applies where the logo is enlarged.
+* #root makes this win over the header styles, which some MFEs load after the brand.
+*/
+#root {
+  .studio-header header div .logo {
+    padding-top: 0.125rem;
+    padding-bottom: 0.125rem;
+  }
+}
+
+/**
 * Remove the background of the tab navigation bar
 *
 * Clean up the visual glitch of changing font weight on hover
